@@ -27,6 +27,9 @@ jobs:
       - name: Run logic tests
         run: python tests/test_fetch_bfh.py
 
+      - name: Run comparison tests
+        run: python tests/test_compare_models.py
+
       - name: Run PDF generation test
         run: python tests/test_generate_weekly_report.py
 

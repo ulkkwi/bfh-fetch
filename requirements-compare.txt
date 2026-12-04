@@ -1,0 +1,3 @@
+# Zusätzlich für den Modellvergleich (compare_models.py)
+-r requirements.txt
+anthropic==2.17.0

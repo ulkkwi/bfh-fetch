@@ -1,0 +1,39 @@
+name: Modellvergleich
+
+on:
+  workflow_dispatch:      # Nur manuell
+    inputs:
+      anzahl:
+        description: "Anzahl der neuesten Entscheidungen, die verglichen werden"
+        required: false
+        default: "3"
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-compare.txt
+
+      - name: Run comparison
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          COMPARE_COUNT: ${{ github.event.inputs.anzahl }}
+        run: python compare_models.py
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: modellvergleich
+          path: vergleich/*.md
+          if-no-files-found: error
